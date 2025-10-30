@@ -1,11 +1,13 @@
 package lotto;
 
+import model.Lotto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.assertThat;
 
 class LottoTest {
     @Test
@@ -22,4 +24,17 @@ class LottoTest {
     }
 
     // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @DisplayName("로또 번호 6개가 생성되는지 테스트 한다.")
+    @Test
+    void 로또_번호는_6개가_생성되어야_한다() {
+        List<Integer> generateSixNumbers = Lotto.generateLotoNum();
+        assertThat(generateSixNumbers).hasSize(6);
+    }
+
+    @DisplayName("로또 번호는 1부터 45 사이어야 한다.")
+    @Test
+    void 로또_번호는_1부터_45_사이어야_한다(){
+       List<Integer> betweenNumbers= Lotto.generateLotoNum();
+       assertThat(betweenNumbers).allMatch(num -> num >= 1 && num <= 45);
+    }
 }
