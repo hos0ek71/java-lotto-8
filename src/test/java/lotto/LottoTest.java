@@ -1,6 +1,9 @@
 package lotto;
 
 import model.Lotto;
+import model.LottoMachine;
+import model.Ranking;
+import model.WinningLotto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -36,5 +39,21 @@ class LottoTest {
     void 로또_번호는_1부터_45_사이어야_한다(){
        List<Integer> betweenNumbers= Lotto.generateLotoNum();
        assertThat(betweenNumbers).allMatch(num -> num >= 1 && num <= 45);
+    }
+    @DisplayName("로또 머신 기능 테스트")
+    @Test
+    void 로또_머신_테스트() {
+        LottoMachine testMachine = new LottoMachine(6000);
+        List<Lotto> tickets = testMachine.getTickets();
+        assertThat(tickets).hasSize(6);
+    }
+    @DisplayName("로또 당첨번호와 뽑힌번호 비교해 순위를 판별하는 기능 테스트")
+    @Test
+    void 로또_당첨번호와_무작위번호를_비교한다(){
+        Lotto winning = new Lotto(List.of(1,2,3,4,5,6));
+        WinningLotto win = new WinningLotto(winning, 7);
+        Lotto user = new Lotto(List.of(1,2,3,4,5,7));
+        Ranking result  = win.compareLoto(user);
+        assertThat(result).isEqualTo(Ranking.SECOND);
     }
 }

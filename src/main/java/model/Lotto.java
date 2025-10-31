@@ -2,6 +2,7 @@ package model;
 
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -24,8 +25,17 @@ public class Lotto {
     }
 
     public static List<Integer> generateLotoNum() {
-        return Randoms.pickUniqueNumbersInRange(1, 45, 6);
+        return Randoms.pickUniqueNumbersInRange(1, 45, 6).stream().sorted().collect(Collectors.toList());
     }
+
+    public int countMatch(List<Integer> winningNum){
+        return (int) numbers.stream().filter(winningNum::contains).count();
+    }
+
+    public List<Integer> getNumbers(){
+        return numbers;
+    }
+
 
 
 }
