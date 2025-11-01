@@ -1,8 +1,10 @@
 package lotto;
 
+import java.util.Map;
 import model.Lotto;
 import model.LottoMachine;
 import model.Ranking;
+import model.ResultCaculator;
 import model.WinningLotto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -56,4 +58,36 @@ class LottoTest {
         Ranking result  = win.compareLoto(user);
         assertThat(result).isEqualTo(Ranking.SECOND);
     }
+    @DisplayName("당첨된 로또들의 수익을 계산한다.")
+    @Test
+    void 당첨된_로또들의_수익률을_계산한다() {
+        // given
+        Lotto winning = new Lotto(List.of(1, 2, 3, 4, 5, 6));  // 당첨번호
+        WinningLotto win = new WinningLotto(winning, 7);       // 보너스번호 7
+
+        List<Lotto> userLottos = List.of(
+                new Lotto(List.of(1, 2, 3, 4, 5, 7))  // 5개 + 보너스번호 일치 → 2등 예상
+        );
+        double revenue = ResultCaculator.earningRate(userLottos, win);
+        assertThat(revenue).isEqualTo(3_000_000);
+    }
+
+    @DisplayName("당첨 통계들을 계산하는 테스트")
+    @Test
+    void 당첨_통계들을_계산한다() {
+        Lotto winning = new Lotto(List.of(1, 2, 3, 4, 5, 6));  // 당첨번호
+        WinningLotto win = new WinningLotto(winning, 7);       // 보너스번호 7
+        List<Lotto> userLottos = List.of(
+                new Lotto(List.of(1, 2, 3, 4, 5, 7))  // 5개 + 보너스번호 일치 → 2등 예상
+        );
+        Map<Ranking, Integer> statistics= ResultCaculator.statisticalCalculation(userLottos,win);
+
+        assertThat(statistics.get(Ranking.SECOND)).isEqualTo(1); //2등 이기때문에 1개 반환됨
+        assertThat(statistics.getOrDefault(Ranking.FIRST,0)).isEqualTo(0); // 1~5등이 있는지 확인하고 없으면 0으로 초기화
+        assertThat(statistics.getOrDefault(Ranking.THIRD,0)).isEqualTo(0);
+        assertThat(statistics.getOrDefault(Ranking.FOURTH,0)).isEqualTo(0);
+        assertThat(statistics.getOrDefault(Ranking.FIFTH,0)).isEqualTo(0);
+    }
+
+
 }
