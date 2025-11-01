@@ -30,4 +30,8 @@ public enum Ranking {
     public int getReward() {
         return reward;
     }
+
+    public int getMatchCount () {
+        return matchCount;
+    }
 }
