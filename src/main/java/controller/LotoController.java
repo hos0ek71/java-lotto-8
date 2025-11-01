@@ -12,7 +12,16 @@ import view.OutputView;
 
 public class LotoController {
     public static void run () {
-        int amount = InputView.inputPurchase();
+        int amount = 0;
+        while (true) {
+            try {
+                amount = InputView.inputPurchase();
+                break;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+
         LottoMachine lottoMachine = new LottoMachine(amount);
         List<Lotto> tickets= lottoMachine.getTickets();
         OutputView.printlnLottoNum(tickets);
