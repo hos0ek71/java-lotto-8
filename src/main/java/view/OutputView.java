@@ -15,7 +15,7 @@ public class OutputView {
     }
 
     public static void printResult(double earningRate) {
-        System.out.printf("총 수익률은 %.2f%%입니다.%n", earningRate);
+        System.out.printf("총 수익률은 %.1f%%입니다.%n", earningRate);
     }
 
     public static void printlnStatics(Map<Ranking, Integer> statistics) {
@@ -24,8 +24,8 @@ public class OutputView {
         for (Ranking rank : Ranking.values()) {
             if (rank == Ranking.NONE) continue;
             System.out.printf(
-                    "%d개 일치 (%s원) - %d개%n",
-                    rank.getMatchCount(),
+                    "%s (%s원) - %d개%n",
+                    rank.getMessage(),
                     String.format("%,d", rank.getReward()),
                     statistics.getOrDefault(rank, 0)
             );
